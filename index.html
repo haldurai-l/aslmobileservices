@@ -130,5 +130,30 @@
   <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#home">ASL MOBILE <b>SERVICES</b></a><p>© <span id="year"></span> ASL Mobile Services. All rights reserved. Powered by KRA.</p><a href="tel:9047441303">☎ 90474 41303</a></div></footer>
   <a class="floating-whatsapp" href="https://wa.me/919047441303?text=Hello%20ASL%20Mobile%20Services" target="_blank" rel="noopener" aria-label="Chat with ASL Mobile Services on WhatsApp">☏</a>
   <script src="assets/script.js"></script>
+
+  <script>
+  const menuButton = document.querySelector('.menu-toggle');
+  const navigation = document.querySelector('.nav-links');
+
+  menuButton.addEventListener('click', () => {
+    const isOpen = navigation.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    menuButton.textContent = isOpen ? '✕' : '☰';
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navigation.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation menu');
+      menuButton.textContent = '☰';
+      document.querySelectorAll('.nav-links a').forEach(item => item.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
